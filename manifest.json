@@ -1,0 +1,10 @@
+{
+    "name": "Word Match",
+    "version": "1.0.2",
+    "supported": "3.2.1",
+    "type": "skill",
+    "themes": false,
+    "buttonColor": "#FFC107 #4A2C12",
+    "permissions": [],
+    "phrases": ["word match", "play word match"]
+}

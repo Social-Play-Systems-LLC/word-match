@@ -1,0 +1,11 @@
+{
+  "name": "@be/word-match",
+  "version": "1.0.2",
+  "description": "Word Match: tap the clue that matches the word. Ten rounds, one 60 second clock.",
+  "main": "index.js",
+  "config": { "standalone": true },
+  "jibo": { "main": "index.html", "type": "asset-pack", "display-name": "word-match", "prompt": "Word Match" },
+  "engines": { "node": ">=6.0" },
+  "syncDependencies": ["jibo", "@be/be-framework"],
+  "files": ["index.html", "index.js", "screen.js", "game.js"]
+}
