@@ -1,6 +1,6 @@
 {
   "name": "@be/word-match",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Word Match: tap the clue that matches the word. Ten rounds, one 60 second clock.",
   "main": "index.js",
   "config": { "standalone": true },
