@@ -11,8 +11,9 @@ starts on your first tap. Clear all ten before time runs out.
 3. Tap the clue that matches it. The clock starts on that first tap.
 4. A wrong tap does not end the run. Try that round again while the clock
    keeps going.
-5. Clear all ten rounds to win. Swipe down or tap **Exit** to leave.
-   **Again** starts a new clock.
+5. Clear all ten rounds to win. Tap **Exit** for a thank-you screen and a
+   code for SocialPlaySystems.com, then tap **Exit** again to leave.
+   Swipe down leaves right away. **Again** starts a new clock.
 
 Your best rounds, and your fastest time when you clear all ten, stay on
 the robot. Nothing else is saved.
