@@ -27,3 +27,10 @@ Word Match is the Jibo version of the CrossQuest Adventures word-and-clue
 minigame by Social Play Systems, LLC (https://www.socialplaysystems.com).
 It does not sign into CrossQuest, award XP, or open a chest. It is not
 made by Jibo Inc. or 5x1.
+
+## Phoenix
+
+The same game, including the Exit thank-you screen, is in the `phoenix/`
+folder for Jibo robots running Phoenix. Phoenix does not accept this kind
+of skill in its Skill Store, so it is installed with the official skill
+kit rather than from a store. See `phoenix/README.md`.

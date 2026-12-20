@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "native",
+  "name": "word-match",
+  "files": [
+    "app.json",
+    "entry.js",
+    "game.js",
+    "screen.js",
+    "rules.js",
+    "thanks.js"
+  ]
+}
