@@ -1,4 +1,15 @@
-# Word Match 1.0.5
+# Word Match 1.0.6
+
+Word Match is the Jibo version of the CrossQuest Adventures word-and-clue minigame by Social Play Systems, LLC.
+
+## 5x1 (BEam 3.2.1 or newer)
+
+Install `word-match.zip` from this release.
+
+- The Exit screen keeps the Social Play Systems name, the thank-you lines, and the web address on top of the mark and the code.
+- Requires BEam 3.2.1, the version this skill was tested on.
+
+## 1.0.5
 
 Word Match is the Jibo version of the CrossQuest Adventures word-and-clue minigame by Social Play Systems, LLC.
 

@@ -76,11 +76,10 @@ module.exports = function createWordMatchSkill(env) {
             if (typeof c.setTargetPosition === 'function') c.setTargetPosition(x, y, true);
         }
 
-        showPart(id, x, y, on) {
-            this.setPos(id, x, y);
+        setFill(id, color) {
             if (!this.view) return;
             var c = this.view.getComponentById(id);
-            if (c && c.display) c.display.visible = on;
+            if (c && c.style && c.style.fill !== color) c.style.fill = color;
         }
 
         setLabel(id, text) {
@@ -292,16 +291,9 @@ module.exports = function createWordMatchSkill(env) {
                 if (self.generation !== generation || self.view !== view || self.leaving) return;
                 var PIXI = global.PIXI;
                 if (!PIXI) return;
-                var bg = new PIXI.Graphics();
-                bg.beginFill(0x2A1438);
-                bg.drawRect(0, 0, 1280, 720);
-                bg.endFill();
-                view.stage.addChildAt(bg, 0);
-                var plate = new PIXI.Graphics();
-                plate.beginFill(0xFFC107);
-                plate.drawRoundedRect(390, 72, 500, 74, 22);
-                plate.endFill();
-                view.stage.addChildAt(plate, 1);
+                self.world = new PIXI.Graphics();
+                view.stage.addChildAt(self.world, 0);
+                self.paintBoard();
                 ys.forEach(function (y) {
                     var card = new PIXI.Graphics();
                     card.beginFill(0xFFF6E4);
@@ -335,20 +327,25 @@ module.exports = function createWordMatchSkill(env) {
             this.thanksTimer = timers.setTimeout(function () { self.leave(); }, 20000);
         }
 
+        paintBoard() {
+            var g = this.world;
+            if (!g) return;
+            if (typeof g.clear === 'function') g.clear();
+            if (g.lineStyle) g.lineStyle(0, 0, 0);
+            g.beginFill(0x2A1438);
+            g.drawRect(0, 0, 1280, 720);
+            g.endFill();
+            g.beginFill(0xFFC107);
+            g.drawRoundedRect(390, 72, 500, 74, 22);
+            g.endFill();
+        }
+
         paintThanks() {
-            var PIXI = global.PIXI;
-            if (!PIXI || !this.view || !this.view.stage) return;
-            if (!this.thanksLayer) {
-                this.thanksLayer = new PIXI.Graphics();
-                this.view.stage.addChild(this.thanksLayer);
-            }
-            var g = this.thanksLayer;
+            var g = this.world;
+            if (!g) return;
             if (typeof g.clear === 'function') g.clear();
             if (g.lineStyle) g.lineStyle(0, 0, 0);
             drawThanks(g);
-            if (this.view.stage.setChildIndex && this.view.stage.children) {
-                this.view.stage.setChildIndex(g, this.view.stage.children.length - 1);
-            }
         }
 
         fillThanks() {
@@ -356,31 +353,38 @@ module.exports = function createWordMatchSkill(env) {
             var i;
             for (i = 0; i < hide.length; i++) {
                 this.setLabel(hide[i], '');
-                this.showPart(hide[i], 640, 900, false);
+                this.setPos(hide[i], 640, 900);
             }
             for (i = 0; i < 5; i++) {
                 this.setLabel('clue' + i + 'Label', '');
-                this.showPart('clue' + i, 90, 900, false);
-                this.showPart('clue' + i + 'Label', 640, 900, false);
+                this.setPos('clue' + i, 90, 900);
+                this.setPos('clue' + i + 'Label', 640, 900);
             }
-            this.showPart('again', 70, 900, false);
-            this.showPart('againLabel', 210, 900, false);
-            this.showPart('exit', 930, 620, true);
-            this.showPart('exitLabel', 1070, 656, true);
+            this.setPos('again', 70, 900);
+            this.setPos('againLabel', 210, 900);
+            this.setPos('exit', 930, 620);
+            this.setPos('exitLabel', 1070, 656);
             this.setLabel('logo1', 'SOCIAL PLAY');
             this.setLabel('logo2', 'SYSTEMS');
+            this.setFill('logo1', '#FFFFFF');
+            this.setFill('logo2', '#FFFFFF');
             this.setLabel('thanksTitle', 'Thank you for playing!');
             this.setLabel('thanksBody', 'See more of our games at');
             this.setLabel('thanksUrl', 'SocialPlaySystems.com');
             this.setLabel('thanksCopy', '(c) 2026 Social Play Systems, LLC. All rights reserved.');
             this.setLabel('thanksHint', 'Tap Exit to leave');
-            this.showPart('logo1', 286, 196, true);
-            this.showPart('logo2', 286, 242, true);
-            this.showPart('thanksTitle', 900, 118, true);
-            this.showPart('thanksBody', 900, 168, true);
-            this.showPart('thanksUrl', 900, 500, true);
-            this.showPart('thanksCopy', 620, 568, true);
-            this.showPart('thanksHint', 1070, 590, true);
+            this.setFill('thanksTitle', '#FFFFFF');
+            this.setFill('thanksBody', '#E8F1FA');
+            this.setFill('thanksUrl', '#7FD4FF');
+            this.setFill('thanksCopy', '#C5D0DC');
+            this.setFill('thanksHint', '#FFE082');
+            this.setPos('logo1', 286, 196);
+            this.setPos('logo2', 286, 242);
+            this.setPos('thanksTitle', 900, 118);
+            this.setPos('thanksBody', 900, 168);
+            this.setPos('thanksUrl', 900, 500);
+            this.setPos('thanksCopy', 620, 568);
+            this.setPos('thanksHint', 1070, 590);
         }
 
         leave() {
